@@ -91,6 +91,31 @@
             bindings = <&kp Q>;
             key-positions = <27 18>;
         };
+
+        // L1〜L3 用の Ctrl / Shift（L0 はホームロウモッドを使う）
+        ctrl {
+            bindings = <&kp LEFT_CONTROL>;
+            key-positions = <1 11>;
+            layers = <1 2 3>;
+        };
+
+        ctrl2 {
+            bindings = <&kp RIGHT_CONTROL>;
+            key-positions = <16 6>;
+            layers = <1 2 3>;
+        };
+
+        shift {
+            bindings = <&kp LEFT_SHIFT>;
+            key-positions = <2 12>;
+            layers = <1 2 3>;
+        };
+
+        shift2 {
+            bindings = <&kp RSHFT>;
+            key-positions = <5 15>;
+            layers = <1 2 3>;
+        };
     };
 
     // キーに入力を割り当てる
@@ -244,7 +269,7 @@
         layer_L1 {
             bindings = <
                        &kp RBKT      &kp NUHS      &kp LBKT       &kp SQT      &kp HOME   &kp BSPC  &kp UP     &kp DEL
-&kp ESCAPE  &kp SQT    &hml LEFT_ALT LS(INT3)  &hml LEFT_CONTROL LS(INT1)  &hml LEFT_SHIFT INT3       &kp SEMI     &kp END    &hmr RIGHT_SHIFT LEFT  &hmr RIGHT_CONTROL DOWN  &hmr RIGHT_ALT RIGHT  &kp RCTRL  &kp INS
+&kp ESCAPE  &kp SQT    &kp LS(INT3)  &kp LS(INT1)  &kp INT3       &kp SEMI     &kp END    &kp LEFT  &kp DOWN   &kp RIGHT  &kp RCTRL  &kp INS
             &kp GRAVE  &kp LSHFT     &mo 3         &trans                                 &none     &kp PG_UP  &kp PG_DN  &kp PSCRN
                                                    &kp LS(K_APP)  &kp K_APP    &kp RSHFT  &trans
             >;
@@ -253,7 +278,7 @@
         layer_L2 {
             bindings = <
                           &trans        &mkp MB1           &mkp MB2               &kp EQUAL    &kp KP_MULTIPLY  &kp N7  &kp N8  &kp N9
-&kp ESCAPE  &kp C_VOL_DN  &hml LEFT_ALT C_VOL_UP  &hml LEFT_CONTROL K_APPLICATION  &hml LEFT_SHIFT LS(K_APPLICATION)  &kp COMMA    &kp DOT          &hmr RIGHT_SHIFT N4  &hmr RIGHT_CONTROL N5  &hmr RIGHT_ALT N6  &kp KP_PLUS  &kp MINUS
+&kp ESCAPE  &kp C_VOL_DN  &kp C_VOL_UP  &kp K_APPLICATION  &kp LS(K_APPLICATION)  &kp COMMA    &kp DOT          &kp N4  &kp N5  &kp N6  &kp KP_PLUS  &kp MINUS
             &trans        &kp LSHFT     &kp EQUAL          &mo 3                                                &kp N1  &kp N2  &kp N3  &kp FSLH
                                                            &mkp MB1               &mkp MB2     &kp RSHFT        &kp N0
             >;
@@ -262,7 +287,7 @@
         layer_L3 {
             bindings = <
                 &trans               &trans  &trans  &trans    &none   &kp F7  &kp F8  &kp F9
-&trans  &trans  &trans               &trans  &trans  &trans    &none   &hmr RIGHT_SHIFT F4  &hmr RIGHT_CONTROL F5  &hmr RIGHT_ALT F6  &kp F11  &kp F12
+&trans  &trans  &trans               &trans  &trans  &trans    &none   &kp F4  &kp F5  &kp F6  &kp F11  &kp F12
         &trans  &kp LG(PRINTSCREEN)  &trans  &trans                    &kp F1  &kp F2  &kp F3  &kp F10
                                              &trans  &trans    &trans  &trans
             >;
