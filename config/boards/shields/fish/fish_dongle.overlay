@@ -1,0 +1,20 @@
+// ドングル（キーを持たない親機）
+// キー配列の定義（matrix transform）は左右と共通の fish.dtsi を使う
+#include "fish.dtsi"
+
+/ {
+    chosen {
+        zmk,kscan = &mock_kscan;
+    };
+
+    // キーは無いので、何も入力しないダミーのスキャナを使う
+    mock_kscan: kscan_mock {
+        compatible = "zmk,kscan-mock";
+        columns = <0>;
+        rows = <0>;
+        events = <0>;
+    };
+};
+
+// ドングルにはキーのマトリクスが無いので、左右用のスキャナ定義は削除する
+/delete-node/ &kscan0;

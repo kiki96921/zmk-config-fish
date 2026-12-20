@@ -1,9 +1,9 @@
 # Copyright (c) 2021 The ZMK Contributors
 # SPDX-License-Identifier: MIT
 
+# ドングル版：ドングル（3台目のXIAO）が親機、左右はどちらも子機
 
-if SHIELD_FISH_LEFT
-# 右親機にしたければ "if SHIELD_FISH_RIGHT" にする
+if SHIELD_FISH_DONGLE
 
 config ZMK_KEYBOARD_NAME
     default "Fish Keyboard"
@@ -11,10 +11,14 @@ config ZMK_KEYBOARD_NAME
 config ZMK_SPLIT_ROLE_CENTRAL
     default y
 
+# 左右2台の子機とつなぐ
+config ZMK_SPLIT_BLE_CENTRAL_PERIPHERALS
+    default 2
+
 endif
 
 
-if SHIELD_FISH_LEFT || SHIELD_FISH_RIGHT
+if SHIELD_FISH_LEFT || SHIELD_FISH_RIGHT || SHIELD_FISH_DONGLE
 
 config ZMK_SPLIT
     default y
