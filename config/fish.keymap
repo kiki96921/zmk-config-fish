@@ -78,12 +78,12 @@
         };
 
         henkan {
-            bindings = <&mt RIGHT_SHIFT INT_HENKAN>;
+            bindings = <&mt RS(RIGHT_CONTROL) INT_HENKAN>;
             key-positions = <16 15>;
         };
 
         muhennkann {
-            bindings = <&mt LEFT_SHIFT INT_MUHENKAN>;
+            bindings = <&mt LS(LEFT_CONTROL) INT_MUHENKAN>;
             key-positions = <12 11>;
         };
 
